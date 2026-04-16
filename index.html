@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heatmap Crypto Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-panel">
+      <div>
+        <p class="eyebrow">Painel de Cripto</p>
+        <h1>Heatmap de mercado em tempo real</h1>
+        <p class="subtitle">Visualize rapidamente quais ativos estão subindo ou caindo, com dados atualizados diretamente da CoinGecko.</p>
+      </div>
+      <div class="contact-card">
+        <span>Contato</span>
+        <a href="mailto:portelalegal12@gmail.com">portelalegal12@gmail.com</a>
+        <a href="tel:+5564981172062">+55 64 98117-2062</a>
+        <span>Goiânia, Brasil</span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-group">
+          <label for="searchInput">Buscar moeda</label>
+          <input id="searchInput" type="search" placeholder="Bitcoin, ETH, ADA..." />
+        </div>
+        <div class="controls-row">
+          <div class="toggle-group" role="group">
+            <button class="pill active" data-count="10">Top 10</button>
+            <button class="pill" data-count="50">Top 50</button>
+          </div>
+          <button id="sortVariation" class="action-pill" data-order="desc">Ordenar variação ↓</button>
+          <button id="toggleFavorites" class="action-pill">Mostrar favoritos</button>
+          <button id="themeToggle" class="action-pill">Modo claro</button>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="lastUpdate">Última atualização: —</span>
+        <span id="refreshInfo">Atualiza automaticamente a cada 60s</span>
+      </div>
+    </section>
+
+    <main>
+      <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p>Carregando dados do mercado...</p>
+      </div>
+      <div id="errorMessage" class="error-panel hidden"></div>
+      <section id="grid" class="heatmap-grid"></section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <article class="modal-card" role="dialog" aria-modal="true">
+      <button class="close-modal" data-close="true" aria-label="Fechar">×</button>
+      <div class="modal-header">
+        <div>
+          <p id="modal-name" class="modal-name"></p>
+          <span id="modal-symbol" class="modal-symbol"></span>
+        </div>
+        <div class="modal-stats">
+          <span id="modal-rank"></span>
+          <span id="modal-volume"></span>
+          <span id="modal-change"></span>
+        </div>
+      </div>
+      <div class="modal-chart">
+        <canvas id="marketChart" width="860" height="320"></canvas>
+      </div>
+      <div class="modal-meta">
+        <div>
+          <span>Preço atual</span>
+          <strong id="modal-price"></strong>
+        </div>
+        <div>
+          <span>Capitalização</span>
+          <strong id="modal-marketcap"></strong>
+        </div>
+        <div>
+          <span>Volume 24h</span>
+          <strong id="modal-volume-total"></strong>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
