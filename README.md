@@ -1,0 +1,1 @@
+A clean and user-friendly website to track cryptocurrency prices in real time. It displays current values, market trends, and updates instantly using APIs. The interface is simple, fast, and intuitive.
